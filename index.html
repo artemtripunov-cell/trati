@@ -1,28 +1,33 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="apple">
 <head>
+<script>try{var __t=localStorage.getItem("trati-theme");document.documentElement.setAttribute("data-theme",__t==="modernizm"?"modernizm":"apple")}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Общие траты</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Jost:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
 <style>
 /* ===== ВНЕШНИЙ ВИД: меняй цвета и шрифт здесь ===== */
 /* Идея: светлая пастельная палитра, много воздуха, почти без рамок */
 :root {
-  --bg: #faf9fd;
+  --bg: #fbf7f0;
   --surface: #ffffff;
-  --ink: #2b2838;
-  --muted: #77728a;
-  --line: #efecf6;
-  --field: #f5f3fa;
-  --accent: #7a67d9;
-  --accent-ink: #6552c9;
-  --accent-soft: #f0ecfc;
-  --mint: #e4f5ec;  --mint-ink: #2b7a59;
-  --peach: #fdeee6; --peach-ink: #b0532d;
+  --ink: #1f2b27;
+  --muted: #76807a;
+  --line: #eee8dc;
+  --field: #f4efe6;
+  --accent: #2d5b4e;
+  --accent-ink: #234a3f;
+  --accent-soft: #e2f0e8;
+  --mint: #d7efe2;  --mint-ink: #25664b;
+  --peach: #fde2d2; --peach-ink: #a8502b;
+  --butter: #fbf0c6; --butter-ink: #7a5f12;
+  --sky: #dcebf7;   --sky-ink: #2c5a7d;
+  --rose: #f9dde6;
   --font: "Manrope", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --display: "Fraunces", Georgia, "Times New Roman", serif;
   color-scheme: light;
 }
 * { box-sizing: border-box; }
@@ -41,30 +46,30 @@ h2 { font-size: 13px; font-weight: 600; color: var(--muted); margin: 0 0 14px; }
 .tab[aria-selected="true"] { background: var(--accent-soft); color: var(--accent-ink); }
 .seg { display: inline-flex; background: var(--field); border-radius: 14px; padding: 4px; gap: 2px; }
 .seg button { font: inherit; font-weight: 600; border: 0; background: transparent; color: var(--muted); padding: 7px 18px; border-radius: 10px; cursor: pointer; transition: background .15s, color .15s; }
-.seg button[aria-pressed="true"] { background: var(--surface); color: var(--accent-ink); box-shadow: 0 1px 3px rgba(43,40,56,.08); }
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--accent-ink); box-shadow: 0 1px 3px rgba(31,43,39,.08); }
 .grid { display: grid; gap: 20px; grid-template-columns: minmax(0,1fr); }
 @media (min-width: 900px) { .grid { grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: start; } }
 .col { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 24px; box-shadow: 0 1px 2px rgba(43,40,56,.03); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 24px; box-shadow: 0 1px 2px rgba(31,43,39,.03); }
 input, select, button { font: inherit; color: var(--ink); }
 input[type="text"], input[type="email"], input[type="password"], input[type="number"], input[type="date"], select {
   width: 100%; padding: 11px 14px; border: 1px solid transparent; border-radius: 12px; background: var(--field); min-width: 0; transition: border-color .15s, background .15s, box-shadow .15s;
 }
-input::placeholder { color: #a9a5b8; }
+input::placeholder { color: #b4ada0; }
 input[type="text"]:focus, input[type="email"]:focus, input[type="password"]:focus, input[type="number"]:focus, input[type="date"]:focus, select:focus {
   outline: none; background: var(--surface); border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft);
 }
 input[type="file"] { width: 100%; font-size: 13px; color: var(--muted); }
 input[type="file"]::file-selector-button { font: inherit; font-weight: 600; font-size: 13px; border: 0; background: var(--accent-soft); color: var(--accent-ink); padding: 7px 14px; border-radius: 10px; margin-right: 12px; cursor: pointer; }
-input[type="file"]::file-selector-button:hover { background: #e7e1fa; }
+input[type="file"]::file-selector-button:hover { background: #cfe6da; }
 button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .btn { border: 0; background: var(--accent); color: #fff; font-weight: 600; padding: 11px 18px; border-radius: 12px; cursor: pointer; transition: background .15s; }
 .btn:hover { background: var(--accent-ink); }
 .btn:disabled { opacity: .5; cursor: default; }
 .btn.ghost { background: var(--accent-soft); color: var(--accent-ink); }
-.btn.ghost:hover { background: #e7e1fa; }
+.btn.ghost:hover { background: #cfe6da; }
 .btn.small { padding: 7px 14px; font-size: 13px; }
-.icon-btn { border: 0; background: transparent; color: #a9a5b8; cursor: pointer; padding: 4px 8px; border-radius: 8px; font-size: 15px; }
+.icon-btn { border: 0; background: transparent; color: #b4ada0; cursor: pointer; padding: 4px 8px; border-radius: 8px; font-size: 15px; }
 .icon-btn:hover { background: var(--accent-soft); color: var(--accent-ink); }
 label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
 .note { font-size: 13px; color: var(--muted); margin: 12px 0 0; }
@@ -94,7 +99,7 @@ label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { display: inline-flex; align-items: center; gap: 8px; background: var(--field); border-radius: 999px; padding: 5px 8px 5px 12px; font-size: 13px; font-weight: 600; }
 .chip i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
-.chip button { border: 0; background: transparent; color: #a9a5b8; cursor: pointer; padding: 0 4px; font-size: 13px; }
+.chip button { border: 0; background: transparent; color: #b4ada0; cursor: pointer; padding: 0 4px; font-size: 13px; }
 .chip button:hover { color: var(--accent-ink); }
 .inline { display: flex; gap: 8px; margin-top: 14px; }
 
@@ -127,7 +132,7 @@ label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px
 .mbar { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 20px; }
 .mbar strong { min-width: 170px; text-align: center; font-size: 17px; font-weight: 700; }
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; margin-bottom: 20px; }
-.tile { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 18px 20px; box-shadow: 0 1px 2px rgba(43,40,56,.03); }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 18px 20px; box-shadow: 0 1px 2px rgba(31,43,39,.03); }
 .tile small { color: var(--muted); font-size: 12px; font-weight: 600; display: block; }
 .tile b { font-size: 24px; font-weight: 600; letter-spacing: -.01em; font-variant-numeric: tabular-nums; display: block; margin: 4px 0 6px; }
 .summary { background: var(--accent-soft); color: var(--ink); border-radius: 18px; padding: 16px 20px; margin-bottom: 20px; }
@@ -138,14 +143,260 @@ label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px
 .legend span { margin-left: auto; font-weight: 700; font-variant-numeric: tabular-nums; }
 svg text { fill: var(--muted); font-family: var(--font); }
 svg .val { fill: var(--ink); font-weight: 700; }
-.barrect { fill: #e8e2fa; }
+.barrect { fill: #d9eadf; }
 .barrect.sel { fill: var(--accent); }
 
-#lightbox { position: fixed; inset: 0; background: rgba(43,40,56,.6); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 10; }
+#lightbox { position: fixed; inset: 0; background: rgba(31,43,39,.6); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 10; }
 #lightbox.open { display: flex; }
 #lightbox img { max-width: 100%; max-height: 100%; border-radius: 16px; }
-#toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 14px; font-size: 14px; display: none; z-index: 11; max-width: 90%; box-shadow: 0 6px 24px rgba(43,40,56,.18); }
+#toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 14px; font-size: 14px; display: none; z-index: 11; max-width: 90%; box-shadow: 0 6px 24px rgba(31,43,39,.18); }
 @media (prefers-reduced-motion: reduce) { .bar i, .tab, .seg button, .btn { transition: none; } }
+
+
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+#authView:not([hidden]), #appView:not([hidden]) { animation: rise .6s cubic-bezier(.2,.7,.2,1) both; }
+.logo { position: relative; flex: none; }
+h1 { display: flex; align-items: center; gap: 14px; }
+.who { display: flex; align-items: center; gap: 12px; padding: 5px 6px 5px 14px; }
+@media (prefers-reduced-motion: reduce) { #authView, #appView { animation: none !important; } .btn, .tile, .exp { transition: none; } }
+
+/* ===== ТЕМА: APPLE ===== */
+html[data-theme="apple"]{
+  --bg:#f5f5f7; --surface:#ffffff; --ink:#1d1d1f; --muted:#6e6e73; --line:#ececf0; --field:#f5f5f7;
+  --accent:#0071e3; --accent-ink:#0066cc; --accent-soft:#e8f1fc;
+  --mint:#e2f5e7; --mint-ink:#1c8a3c; --peach:#fde9e7; --peach-ink:#c4291c;
+  --butter:#fff3d6; --butter-ink:#8f5f00; --sky:#e8f1fc; --sky-ink:#0a5cc2;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Inter","Segoe UI",Roboto,sans-serif; --display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI",sans-serif;
+  --spring: cubic-bezier(.32,.72,0,1); color-scheme: light;
+}
+html[data-theme="apple"] body{ background: linear-gradient(180deg,#fbfbfd 0,#f5f5f7 340px) no-repeat fixed #f5f5f7; font-size: 15.5px; letter-spacing: -.011em; line-height: 1.5; font-feature-settings: "cv11","ss01"; }
+html[data-theme="apple"] .wrap{ max-width: 1000px; }
+html[data-theme="apple"] h1{ font-family: var(--display); font-weight: 600; font-size: 17px; letter-spacing: -.02em; display: flex; align-items: center; gap: 12px; }
+html[data-theme="apple"] h2{ font-family: var(--display); font-weight: 600; font-size: 20px; letter-spacing: -.025em; color: var(--ink); text-transform: none; margin: 0 0 18px; display: block; }
+html[data-theme="apple"] h2::before{ content: none; }
+html[data-theme="apple"] .logo{ width: 30px; height: 30px; border-radius: 8px; background: linear-gradient(160deg,#6ed0ff,#0a7cf0); box-shadow: 0 1px 2px rgba(0,60,140,.25), inset 0 0 0 1px rgba(255,255,255,.25); }
+html[data-theme="apple"] .logo::before,
+html[data-theme="apple"] .logo::after{ content:""; position:absolute; top:8px; width:14px; height:14px; border-radius:50%; }
+html[data-theme="apple"] .logo::before{ left:5px; background: rgba(255,255,255,.95); }
+html[data-theme="apple"] .logo::after{ left:11px; background: rgba(255,255,255,.55); }
+html[data-theme="apple"] .head{ position: sticky; top: 12px; z-index: 6; background: rgba(255,255,255,.72); -webkit-backdrop-filter: saturate(180%) blur(22px); backdrop-filter: saturate(180%) blur(22px); border-radius: 18px; padding: 10px 12px 10px 16px; margin-bottom: 22px; box-shadow: 0 0 0 1px rgba(0,0,0,.05), 0 6px 24px rgba(0,0,0,.05); }
+html[data-theme="apple"] .who{ background: transparent; padding: 0; backdrop-filter: none; font-size: 13.5px; }
+html[data-theme="apple"] .card{ background: #fff; border: 0; border-radius: 24px; padding: 28px; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 10px 30px -10px rgba(0,0,0,.08); transition: box-shadow .4s var(--spring), transform .4s var(--spring); }
+html[data-theme="apple"] .card:hover{ box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 18px 40px -12px rgba(0,0,0,.12); }
+html[data-theme="apple"] .tabs{ background: rgba(120,120,128,.12); padding: 3px; border-radius: 12px; gap: 2px; }
+html[data-theme="apple"] .tab{ border-radius: 9px; font-weight: 500; font-size: 14px; padding: 7px 16px; background: transparent; color: var(--ink); transition: background .3s var(--spring), box-shadow .3s var(--spring); }
+html[data-theme="apple"] .tab:hover{ background: rgba(255,255,255,.5); color: var(--ink); }
+html[data-theme="apple"] .tab[aria-selected="true"]{ background: #fff; color: var(--ink); box-shadow: 0 1px 1px rgba(0,0,0,.06), 0 3px 8px rgba(0,0,0,.1); }
+html[data-theme="apple"] .tabs .btn.ghost{ background: transparent; color: var(--accent); padding: 7px 12px; }
+html[data-theme="apple"] .seg{ background: rgba(120,120,128,.12); border-radius: 10px; padding: 2px; gap: 0; }
+html[data-theme="apple"] .seg button{ border-radius: 8px; font-weight: 500; font-size: 14px; padding: 6px 18px; color: var(--ink); transition: background .3s var(--spring), box-shadow .3s var(--spring); }
+html[data-theme="apple"] .seg button[aria-pressed="true"]{ background: #fff; color: var(--ink); box-shadow: 0 1px 1px rgba(0,0,0,.06), 0 3px 8px rgba(0,0,0,.1); }
+html[data-theme="apple"] .btn{ background: var(--accent); color: #fff; border-radius: 980px; font-weight: 500; font-size: 15px; padding: 11px 22px; box-shadow: none; letter-spacing: -.01em; transition: background .25s, transform .35s var(--spring); }
+html[data-theme="apple"] .btn:hover{ background: #0077ed; transform: none; box-shadow: none; }
+html[data-theme="apple"] .btn:active{ transform: scale(.97); }
+html[data-theme="apple"] .btn.ghost{ background: rgba(0,113,227,.1); color: var(--accent-ink); }
+html[data-theme="apple"] .btn.ghost:hover{ background: rgba(0,113,227,.16); }
+html[data-theme="apple"] .btn.small{ padding: 6px 14px; font-size: 13.5px; }
+html[data-theme="apple"] input[type="text"],
+html[data-theme="apple"] input[type="email"],
+html[data-theme="apple"] input[type="password"],
+html[data-theme="apple"] input[type="number"],
+html[data-theme="apple"] input[type="date"],
+html[data-theme="apple"] select{ background: #f5f5f7; border: 1px solid transparent; border-radius: 12px; padding: 12px 14px; font-size: 16px; transition: background .25s, box-shadow .25s, border-color .25s; }
+html[data-theme="apple"] input[type="text"]:focus,
+html[data-theme="apple"] input[type="email"]:focus,
+html[data-theme="apple"] input[type="password"]:focus,
+html[data-theme="apple"] input[type="number"]:focus,
+html[data-theme="apple"] input[type="date"]:focus,
+html[data-theme="apple"] select:focus{ background: #fff; border-color: var(--accent); box-shadow: 0 0 0 4px rgba(0,113,227,.18); }
+html[data-theme="apple"] input::placeholder{ color: #a1a1a6; }
+html[data-theme="apple"] input[type="file"]::file-selector-button{ background: rgba(0,113,227,.1); color: var(--accent-ink); border-radius: 980px; font-weight: 500; padding: 7px 16px; }
+html[data-theme="apple"] input[type="file"]::file-selector-button:hover{ background: rgba(0,113,227,.16); }
+html[data-theme="apple"] .slider{ accent-color: var(--accent); }
+html[data-theme="apple"] label{ font-size: 13px; font-weight: 500; color: var(--muted); letter-spacing: -.005em; }
+html[data-theme="apple"] .chip,
+html[data-theme="apple"] .tag{ background: #f5f5f7; border-radius: 980px; font-weight: 500; }
+html[data-theme="apple"] .pill{ border-radius: 980px; font-weight: 600; }
+html[data-theme="apple"] .pill.zero{ background: #f0f0f3; color: var(--muted); }
+html[data-theme="apple"] .code{ background: #f5f5f7; border-radius: 16px; color: var(--ink); }
+html[data-theme="apple"] .bar{ height: 10px; border-radius: 980px; background: #ececf0; gap: 3px; }
+html[data-theme="apple"] .bar i{ border-radius: 980px; }
+html[data-theme="apple"] .total{ font-family: var(--display); font-weight: 700; font-size: 56px; letter-spacing: -.045em; line-height: 1.04; }
+html[data-theme="apple"] .total small{ font-size: 14px; font-weight: 500; letter-spacing: -.01em; color: var(--muted); margin-bottom: 6px; }
+html[data-theme="apple"] .card:has(.total){ background: linear-gradient(180deg,#fff 0%,#f3f8ff 100%); }
+html[data-theme="apple"] .rows th{ font-weight: 500; font-size: 12.5px; color: var(--muted); }
+html[data-theme="apple"] .settle div{ background: #f5f5f7; color: var(--ink); border-radius: 16px; font-weight: 500; }
+html[data-theme="apple"] .settle .even{ background: var(--mint); color: var(--mint-ink); }
+html[data-theme="apple"] .exp{ border-radius: 14px; padding: 14px 10px; margin: 0 -10px; border-top: 1px solid var(--line); transition: background .3s var(--spring); }
+html[data-theme="apple"] .exp:hover{ background: #f8f8fa; border-top-color: transparent; }
+html[data-theme="apple"] .exp:hover + .exp{ border-top-color: transparent; }
+html[data-theme="apple"] .exp .a{ font-weight: 600; letter-spacing: -.02em; font-size: 16px; }
+html[data-theme="apple"] .thumb{ border-radius: 10px; }
+html[data-theme="apple"] .mbar strong{ font-family: var(--display); font-weight: 600; font-size: 20px; letter-spacing: -.025em; }
+html[data-theme="apple"] .mbar .btn.ghost{ padding: 6px 14px; }
+html[data-theme="apple"] .tile{ background: #fff; border: 0; border-radius: 22px; padding: 22px 24px; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 10px 30px -10px rgba(0,0,0,.08); transition: transform .45s var(--spring), box-shadow .45s var(--spring); }
+html[data-theme="apple"] .tile:hover{ transform: translateY(-2px); box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 18px 36px -12px rgba(0,0,0,.14); }
+html[data-theme="apple"] .tile small{ font-size: 13px; font-weight: 500; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+html[data-theme="apple"] .tile small::before{ content:""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+html[data-theme="apple"] .tiles .tile:nth-child(2) small::before{ background: #34c759; }
+html[data-theme="apple"] .tiles .tile:nth-child(3) small::before{ background: #ff9f0a; }
+html[data-theme="apple"] .tiles .tile:nth-child(4) small::before{ background: #af8ae0; }
+html[data-theme="apple"] .tile b{ font-family: var(--display); font-weight: 700; font-size: 32px; letter-spacing: -.04em; }
+html[data-theme="apple"] .summary{ background: rgba(0,113,227,.08); color: #0a3d7a; border-radius: 22px; padding: 20px 24px; font-size: 16.5px; font-weight: 450; }
+html[data-theme="apple"] .barrect{ fill: #d9e7f8; }
+html[data-theme="apple"] .barrect.sel{ fill: var(--accent); }
+html[data-theme="apple"] .auth{ max-width: 420px; text-align: center; margin-top: 56px; }
+html[data-theme="apple"] .auth h1{ display: block; font-size: 38px; font-weight: 700; letter-spacing: -.04em; margin-bottom: 8px; }
+html[data-theme="apple"] .auth h1 .logo{ display: block; width: 64px; height: 64px; border-radius: 16px; margin: 0 auto 22px; }
+html[data-theme="apple"] .auth h1 .logo::before,
+html[data-theme="apple"] .auth h1 .logo::after{ top: 17px; width: 30px; height: 30px; }
+html[data-theme="apple"] .auth h1 .logo::before{ left: 10px; }
+html[data-theme="apple"] .auth h1 .logo::after{ left: 24px; }
+html[data-theme="apple"] .auth p{ font-size: 17px; }
+html[data-theme="apple"] .auth .card{ text-align: left; }
+html[data-theme="apple"] .auth .btn{ width: 100%; padding: 13px 22px; font-size: 16px; }
+html[data-theme="apple"] .linkbtn{ color: var(--accent-ink); font-weight: 500; }
+html[data-theme="apple"] .linkbtn:hover{ text-decoration: underline; }
+html[data-theme="apple"] #toast{ background: rgba(29,29,31,.9); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-radius: 980px; padding: 12px 22px; font-weight: 500; }
+html[data-theme="apple"] #lightbox{ background: rgba(0,0,0,.45); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+html[data-theme="apple"] #lightbox img{ border-radius: 20px; }
+@keyframes appear{ from { opacity: 0; transform: translateY(10px) scale(.992); } to { opacity: 1; transform: none; } }
+html[data-theme="apple"] #appView:not([hidden]) .top{ animation: appear .8s .05s var(--spring) both; }
+html[data-theme="apple"] #viewMain,
+html[data-theme="apple"] #viewStats:not([hidden]){ animation: appear .9s .12s var(--spring) both; }
+html[data-theme="apple"] #authView:not([hidden]) .card{ animation: appear .9s .1s var(--spring) both; }
+@media (max-width: 560px){html[data-theme="apple"] .card{ padding: 22px; border-radius: 22px; }
+html[data-theme="apple"] .total{ font-size: 44px; }
+html[data-theme="apple"] .auth h1{ font-size: 32px; }
+html[data-theme="apple"] .head{ top: 8px; }}
+@media (prefers-reduced-motion: reduce){html[data-theme="apple"] *{ transition: none !important; animation: none !important; }}
+/* ===== ТЕМА: МОДЕРН ===== */
+html[data-theme="modernizm"]{
+  --bg:#f1eee4; --surface:#ffffff; --ink:#111111; --muted:#5d5c57; --line:#d9d4c4; --field:#ffffff;
+  --accent:#e63227; --accent-ink:#c8261b; --accent-soft:#f1eee4;
+  --mint:#dbe6ff; --mint-ink:#1b46c4; --peach:#ffdcd6; --peach-ink:#c3261a;
+  --butter:#fbe38a; --butter-ink:#111111; --sky:#dbe6ff; --sky-ink:#1b46c4;
+  --red:#e63227; --yellow:#f5c518; --blue:#1f4fd8;
+  --font:"Jost","Segoe UI",system-ui,sans-serif; --display:"Unbounded","Jost",system-ui,sans-serif; color-scheme: light;
+}
+html[data-theme="modernizm"] body{ font-size: 16px; font-weight: 450; color: var(--ink);
+  background-color: #f1eee4;
+  background-image: linear-gradient(rgba(17,17,17,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(17,17,17,.055) 1px, transparent 1px);
+  background-size: 32px 32px; background-attachment: fixed; }
+html[data-theme="modernizm"] body::before{ content:""; position: fixed; z-index: 0; pointer-events: none; width: 420px; height: 420px; border-radius: 50%; background: var(--red); right: -150px; top: -170px; animation: drift 16s ease-in-out infinite alternate; }
+html[data-theme="modernizm"] body::after{ content:""; position: fixed; z-index: 0; pointer-events: none; width: 340px; height: 340px; left: -170px; bottom: -170px; background: var(--blue); transform: rotate(45deg); animation: drift2 20s ease-in-out infinite alternate; }
+@keyframes drift{ from { transform: translate(0,0); } to { transform: translate(-26px,30px); } }
+@keyframes drift2{ from { transform: rotate(45deg) translate(0,0); } to { transform: rotate(60deg) translate(18px,-14px); } }
+html[data-theme="modernizm"] .wrap{ position: relative; z-index: 1; }
+html[data-theme="modernizm"] h1{ font-family: var(--display); font-weight: 700; font-size: 20px; text-transform: uppercase; letter-spacing: -.01em; line-height: 1.1; }
+html[data-theme="modernizm"] h2{ font-family: var(--font); font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: .16em; color: var(--ink); display: flex; align-items: center; gap: 12px; margin-bottom: 20px; counter-increment: sec; }
+html[data-theme="modernizm"] h2::before{ content: counter(sec, decimal-leading-zero); width: auto; height: auto; background: var(--red); color: #fff; border-radius: 0; opacity: 1; padding: 2px 7px 1px; font-size: 12px; letter-spacing: .06em; }
+html[data-theme="modernizm"] #viewMain,
+html[data-theme="modernizm"] #viewStats{ counter-reset: sec; }
+html[data-theme="modernizm"] .logo{ width: 56px; height: 18px; background: radial-gradient(circle at 9px 9px, #e63227 8.5px, transparent 9px) 0 0 / 18px 18px no-repeat, linear-gradient(#1f4fd8,#1f4fd8) 21px 1px / 16px 16px no-repeat; }
+html[data-theme="modernizm"] .logo::before{ content:""; position:absolute; left:41px; top:0; width:17px; height:17px; background: #f5c518; clip-path: polygon(50% 0,100% 100%,0 100%); }
+html[data-theme="modernizm"] .head{ border-bottom: 3px solid #111; padding-bottom: 18px; margin-bottom: 22px; }
+html[data-theme="modernizm"] .who{ background: #fff; border: 2px solid #111; border-radius: 0; padding: 4px 4px 4px 12px; font-weight: 500; backdrop-filter: none; }
+html[data-theme="modernizm"] .card{ background: #fff; border: 2px solid #111; border-radius: 0; padding: 26px 24px; box-shadow: 6px 6px 0 #111; transition: transform .18s, box-shadow .18s; }
+html[data-theme="modernizm"] .card:hover{ transform: translate(-2px,-2px); box-shadow: 8px 8px 0 #111; }
+html[data-theme="modernizm"] .tab{ border: 2px solid #111; border-radius: 0; background: #fff; color: #111; font-weight: 600; padding: 7px 16px; transition: background .15s, color .15s, transform .15s, box-shadow .15s; }
+html[data-theme="modernizm"] .tab:hover{ background: var(--yellow); color: #111; transform: translate(-1px,-1px); box-shadow: 3px 3px 0 #111; }
+html[data-theme="modernizm"] .tab[aria-selected="true"]{ background: #111; color: #fff; box-shadow: none; transform: none; }
+html[data-theme="modernizm"] .seg{ background: #fff; border: 2px solid #111; border-radius: 0; padding: 0; gap: 0; }
+html[data-theme="modernizm"] .seg button{ border-radius: 0; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; font-size: 13px; padding: 9px 18px; transition: background .15s, color .15s; }
+html[data-theme="modernizm"] .seg button:hover{ background: var(--yellow); color: #111; }
+html[data-theme="modernizm"] .seg button[aria-pressed="true"]{ background: var(--blue); color: #fff; box-shadow: none; }
+html[data-theme="modernizm"] .btn{ background: var(--red); color: #fff; border: 2px solid #111; border-radius: 0; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; font-size: 13.5px; padding: 12px 20px; box-shadow: 4px 4px 0 #111; transition: transform .12s, box-shadow .12s, background .15s; }
+html[data-theme="modernizm"] .btn:hover{ background: #f0463a; transform: translate(-2px,-2px); box-shadow: 6px 6px 0 #111; }
+html[data-theme="modernizm"] .btn:active{ transform: translate(3px,3px); box-shadow: 1px 1px 0 #111; }
+html[data-theme="modernizm"] .btn.ghost{ background: #fff; color: #111; box-shadow: 3px 3px 0 #111; }
+html[data-theme="modernizm"] .btn.ghost:hover{ background: var(--yellow); box-shadow: 5px 5px 0 #111; }
+html[data-theme="modernizm"] .btn.small{ font-size: 12px; padding: 7px 12px; }
+html[data-theme="modernizm"] .btn:disabled{ opacity: .45; }
+html[data-theme="modernizm"] input[type="text"],
+html[data-theme="modernizm"] input[type="email"],
+html[data-theme="modernizm"] input[type="password"],
+html[data-theme="modernizm"] input[type="number"],
+html[data-theme="modernizm"] input[type="date"],
+html[data-theme="modernizm"] select{ background: #fff; border: 2px solid #111; border-radius: 0; padding: 10px 12px; font-weight: 500; }
+html[data-theme="modernizm"] input[type="text"]:focus,
+html[data-theme="modernizm"] input[type="email"]:focus,
+html[data-theme="modernizm"] input[type="password"]:focus,
+html[data-theme="modernizm"] input[type="number"]:focus,
+html[data-theme="modernizm"] input[type="date"]:focus,
+html[data-theme="modernizm"] select:focus{ background: #fffdf0; border-color: #111; box-shadow: 4px 4px 0 var(--blue); }
+html[data-theme="modernizm"] input::placeholder{ color: #9b988c; }
+html[data-theme="modernizm"] input[type="file"]::file-selector-button{ background: #fff; color: #111; border: 2px solid #111; border-radius: 0; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: 12px; }
+html[data-theme="modernizm"] .slider{ accent-color: #111; }
+html[data-theme="modernizm"] label{ text-transform: uppercase; letter-spacing: .12em; font-size: 11.5px; font-weight: 700; color: #111; }
+html[data-theme="modernizm"] .chip,
+html[data-theme="modernizm"] .tag{ background: #fff; border: 1.5px solid #111; border-radius: 0; font-weight: 600; }
+html[data-theme="modernizm"] .chip button{ color: #111; }
+html[data-theme="modernizm"] .pill{ border-radius: 0; font-weight: 700; }
+html[data-theme="modernizm"] .pill.zero{ background: var(--butter); color: #111; }
+html[data-theme="modernizm"] .code{ background: #fff; border: 2px dashed #111; border-radius: 0; color: #111; }
+html[data-theme="modernizm"] .code span{ color: var(--muted); }
+html[data-theme="modernizm"] .bar{ height: 16px; border: 2px solid #111; border-radius: 0; background: #fff; gap: 0; }
+html[data-theme="modernizm"] .bar i{ border-radius: 0; }
+html[data-theme="modernizm"] .msg{ border-radius: 0; border: 2px solid #111; }
+html[data-theme="modernizm"] .warn{ border-radius: 0; border: 2px solid #111; }
+html[data-theme="modernizm"] .total{ font-family: var(--display); font-weight: 700; font-size: 44px; letter-spacing: -.04em; line-height: 1.05; }
+html[data-theme="modernizm"] .total small{ font-family: var(--font); font-weight: 700; text-transform: uppercase; letter-spacing: .16em; font-size: 12px; color: #111; }
+html[data-theme="modernizm"] .card:has(.total){ background: var(--yellow); --line: rgba(17,17,17,.3); }
+html[data-theme="modernizm"] .card:has(.total) .pill.zero{ background: #fff; }
+html[data-theme="modernizm"] .card:has(.total) .btn.ghost{ background: #fff; }
+html[data-theme="modernizm"] .rows th{ text-transform: uppercase; letter-spacing: .1em; font-size: 11px; font-weight: 700; color: #111; }
+html[data-theme="modernizm"] .rows td{ border-top: 1px solid rgba(17,17,17,.25); }
+html[data-theme="modernizm"] .settle div{ background: #fff; border: 2px solid #111; border-left: 10px solid var(--red); border-radius: 0; color: #111; font-weight: 700; }
+html[data-theme="modernizm"] .settle .even{ border-left-color: var(--blue); color: #111; }
+html[data-theme="modernizm"] .exp{ border-top: 1px solid var(--line); border-radius: 0; padding: 14px 6px; margin: 0 -6px; transition: background .15s, padding-left .15s; }
+html[data-theme="modernizm"] .exp:hover{ background: #fff6cf; padding-left: 12px; }
+html[data-theme="modernizm"] .exp .a{ font-family: var(--display); font-weight: 700; font-size: 15px; letter-spacing: -.02em; }
+html[data-theme="modernizm"] .exp .t{ font-weight: 600; }
+html[data-theme="modernizm"] .thumb{ background: #fff; border: 2px solid #111; border-radius: 0; }
+html[data-theme="modernizm"] .empty{ color: var(--muted); }
+html[data-theme="modernizm"] .mbar strong{ font-family: var(--display); font-weight: 700; font-size: 18px; text-transform: uppercase; letter-spacing: -.01em; }
+html[data-theme="modernizm"] .mbar .btn.ghost{ padding: 6px 12px; }
+html[data-theme="modernizm"] .tile{ border: 2px solid #111; border-radius: 0; box-shadow: 6px 6px 0 #111; padding: 20px 22px; transition: transform .18s, box-shadow .18s; background: #fff; }
+html[data-theme="modernizm"] .tile:hover{ transform: translate(-2px,-2px); box-shadow: 8px 8px 0 #111; }
+html[data-theme="modernizm"] .tiles .tile:nth-child(1){ background: var(--red); color: #fff; }
+html[data-theme="modernizm"] .tiles .tile:nth-child(2){ background: var(--yellow); }
+html[data-theme="modernizm"] .tiles .tile:nth-child(3){ background: var(--blue); color: #fff; }
+html[data-theme="modernizm"] .tiles .tile:nth-child(4){ background: #fff; }
+html[data-theme="modernizm"] .tiles .tile:nth-child(1) small,
+html[data-theme="modernizm"] .tiles .tile:nth-child(3) small{ color: rgba(255,255,255,.85); }
+html[data-theme="modernizm"] .tile b{ font-family: var(--display); font-weight: 700; font-size: 26px; letter-spacing: -.03em; }
+html[data-theme="modernizm"] .tile small{ text-transform: uppercase; letter-spacing: .14em; font-size: 11px; font-weight: 700; color: #111; }
+html[data-theme="modernizm"] .tiles .tile:nth-child(1) .pill,
+html[data-theme="modernizm"] .tiles .tile:nth-child(3) .pill{ background: #fff; color: #111; }
+html[data-theme="modernizm"] .summary{ background: #111; color: #fff; border-radius: 0; border-left: 12px solid var(--yellow); padding: 18px 22px; font-weight: 500; }
+html[data-theme="modernizm"] .barrect{ fill: #cfcabb; rx: 0; ry: 0; stroke: #111; stroke-width: 2; }
+html[data-theme="modernizm"] .barrect.sel{ fill: var(--red); }
+html[data-theme="modernizm"] svg .val{ fill: #111; }
+html[data-theme="modernizm"] .auth{ max-width: 460px; margin-top: 40px; }
+html[data-theme="modernizm"] .auth h1{ display: block; font-size: 38px; line-height: 1.02; margin-bottom: 14px; }
+html[data-theme="modernizm"] .auth h1 .logo{ display: block; margin-bottom: 22px; transform: scale(1.5); transform-origin: left center; }
+html[data-theme="modernizm"] .auth p{ font-size: 17px; font-weight: 500; }
+html[data-theme="modernizm"] .linkbtn{ color: #111; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; text-decoration-color: var(--red); font-weight: 700; }
+html[data-theme="modernizm"] #toast{ background: #111; color: #fff; border-radius: 0; border: 2px solid var(--yellow); box-shadow: 4px 4px 0 var(--red); }
+html[data-theme="modernizm"] #lightbox img{ border-radius: 0; border: 3px solid #fff; }
+@media (max-width: 560px){html[data-theme="modernizm"] body::before{ width: 260px; height: 260px; right: -110px; top: -110px; }
+html[data-theme="modernizm"] body::after{ width: 220px; height: 220px; left: -120px; bottom: -120px; }
+html[data-theme="modernizm"] .total{ font-size: 34px; }
+html[data-theme="modernizm"] .auth h1{ font-size: 30px; }
+html[data-theme="modernizm"] h1{ font-size: 17px; }
+html[data-theme="modernizm"] .card,
+html[data-theme="modernizm"] .tile{ box-shadow: 4px 4px 0 #111; }}
+@media (prefers-reduced-motion: reduce){html[data-theme="modernizm"] body::before,
+html[data-theme="modernizm"] body::after{ animation: none !important; }}
+html[data-theme] .tag.split { background: var(--accent-soft); color: var(--accent-ink); }
+html[data-theme="modernizm"] .tag.split { background: var(--yellow); color: #111; }
+.pseg { display: flex; flex-wrap: wrap; width: 100%; margin-bottom: 14px; }
+html[data-theme] .pseg button { flex: 1 1 auto; padding: 7px 8px; font-size: 13px; white-space: nowrap; }
+.pnav { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.pnav strong { flex: 1; text-align: center; font-weight: 700; }
+.pnav .btn:disabled { opacity: .35; }
+.pcur { display: flex; justify-content: center; margin-top: 10px; min-height: 30px; }
 </style>
 </head>
 <body>
@@ -154,7 +405,7 @@ svg .val { fill: var(--ink); font-weight: 700; }
 
   <!-- Экран входа -->
   <div id="authView" class="auth" hidden>
-    <h1>Общие траты</h1>
+    <h1><span class="logo" aria-hidden="true"></span>Общие траты</h1>
     <p id="authLead">Войдите, чтобы вести общие траты.</p>
     <form class="card stack" id="authForm">
       <div><label for="aEmail">Почта</label><input type="email" id="aEmail" autocomplete="username" required></div>
@@ -163,13 +414,14 @@ svg .val { fill: var(--ink); font-weight: 700; }
       <div id="authMsg" class="msg" hidden></div>
       <div class="note" id="authSwitch"></div>
     </form>
+    <div style="text-align:center;margin-top:18px"><button type="button" class="linkbtn" id="themeBtn2" aria-label="Сменить стиль оформления"></button></div>
   </div>
 
   <!-- Основное приложение -->
   <div id="appView" hidden>
     <div class="head">
-      <h1>Общие траты</h1>
-      <div class="who"><span id="whoEmail"></span><button class="btn ghost small" id="signOut">Выйти</button></div>
+      <h1><span class="logo" aria-hidden="true"></span>Общие траты</h1>
+      <div class="who"><span id="whoEmail"></span><button class="btn ghost small" id="themeBtn" type="button" aria-label="Сменить стиль оформления"></button><button class="btn ghost small" id="signOut">Выйти</button></div>
     </div>
     <div class="top">
       <div class="tabs" id="tabs" role="tablist"></div>
@@ -194,7 +446,27 @@ svg .val { fill: var(--ink); font-weight: 700; }
 
   /* ===== КАТЕГОРИИ НОВЫХ ГРУПП ===== */
   var DEFAULT_CATS = ["Продукты", "Одежда", "Транспорт", "Жильё", "Рестораны", "Развлечения", "Здоровье", "Другое"];
-  var PALETTE = ["#a99be8", "#8fd3b6", "#f4b59b", "#8dbbea", "#eba6c8", "#e6d68a", "#bba8d6", "#a3b8b0", "#f3c98a", "#88cbd8"];
+  var PALETTE = [];
+  /* ===== СТИЛИ ОФОРМЛЕНИЯ: Apple и Модерн (переключаются кнопкой, выбор запоминается) ===== */
+  var THEMES = {
+    apple:     { name: "Apple",  palette: ["#0a84ff", "#34c759", "#ff9f0a", "#bf8ae8", "#ff6b6b", "#5ac8fa", "#ffd24a", "#8e8e93", "#64d2c8", "#ff8fb0"] },
+    modernizm: { name: "Модерн", palette: ["#e63227", "#f5c518", "#1f4fd8", "#111111", "#8a8a85", "#f08a1c", "#2c9a6a", "#7ab2ff", "#b7b2a3", "#ff7a6b"] }
+  };
+  function applyTheme(t, persist) {
+    if (!THEMES[t]) t = "apple";
+    document.documentElement.setAttribute("data-theme", t);
+    PALETTE = THEMES[t].palette;
+    if (persist) { try { localStorage.setItem("trati-theme", t); } catch (e) {} }
+    var label = "Стиль: " + THEMES[t].name;
+    ["themeBtn", "themeBtn2"].forEach(function (id) { var b = document.getElementById(id); if (b) b.textContent = label; });
+  }
+  function toggleTheme() {
+    var cur = document.documentElement.getAttribute("data-theme");
+    applyTheme(cur === "modernizm" ? "apple" : "modernizm", true);
+    if (S.user) { try { renderAll(); } catch (e) {} }
+  }
+  var __saved = null; try { __saved = localStorage.getItem("trati-theme"); } catch (e) {}
+  applyTheme(__saved === "modernizm" ? "modernizm" : "apple", false);
   var MONTHS = ["январь","февраль","март","апрель","май","июнь","июль","август","сентябрь","октябрь","ноябрь","декабрь"];
   var MONTHS_GEN = ["январе","феврале","марте","апреле","мае","июне","июле","августе","сентябре","октябре","ноябре","декабре"];
   var MONTHS_SHORT = ["янв","фев","мар","апр","май","июн","июл","авг","сен","окт","ноя","дек"];
@@ -246,18 +518,96 @@ svg .val { fill: var(--ink); font-weight: 700; }
       id: g.id, name: g.name, code: g.invite_code, categories: g.categories || DEFAULT_CATS.slice(), createdBy: g.created_by,
       people: S.members,
       expenses: S.expenses.map(function (e) {
-        return { id: e.id, desc: e.description, amount: Number(e.amount), payer: e.payer_id, date: e.spent_on, cat: e.category, path: e.receipt_path, receipt: e.receipt_path ? (S.urls[e.receipt_path] || null) : null };
+        return { id: e.id, desc: e.description, amount: Number(e.amount), payer: e.payer_id, date: e.spent_on, cat: e.category, split: e.split || null, path: e.receipt_path, receipt: e.receipt_path ? (S.urls[e.receipt_path] || null) : null };
       })
     };
   }
   function catColor(l, name) { var i = l.categories.indexOf(name); return i < 0 ? "#b8b4c4" : PALETTE[i % PALETTE.length]; }
 
+  /* ===== ПЕРИОДЫ РАСЧЁТА: неделя / месяц / квартал / год / всё время ===== */
+  var PTYPES = [["week", "Неделя"], ["month", "Месяц"], ["quarter", "Квартал"], ["year", "Год"], ["all", "Всё время"]];
+  function pd(str) { return new Date(+str.slice(0, 4), +str.slice(5, 7) - 1, +str.slice(8, 10)); }
+  function periodType() {
+    var g = S.groups.filter(function (x) { return x.id === S.gid; })[0];
+    var t = (g && g.period) || lsGet("ot-period-" + S.gid) || "month";
+    return PTYPES.some(function (q) { return q[0] === t; }) ? t : "month";
+  }
+  function periodAnchor() { if (S.pgid !== S.gid) { S.pgid = S.gid; S.panchor = today(); } return S.panchor || today(); }
+  function pRange(type, anchor) {
+    if (type === "all") return { type: type, from: "0000-01-01", to: "9999-12-31", label: "Всё время" };
+    var d = pd(anchor), y = d.getFullYear(), m = d.getMonth(), a, b, label;
+    if (type === "week") {
+      var wd = (d.getDay() + 6) % 7;
+      a = new Date(y, m, d.getDate() - wd); b = new Date(a.getFullYear(), a.getMonth(), a.getDate() + 6);
+      label = a.getDate() + (a.getMonth() !== b.getMonth() ? " " + MONTHS_SHORT[a.getMonth()] : "") + " – " + b.getDate() + " " + MONTHS_SHORT[b.getMonth()] + " " + b.getFullYear();
+    } else if (type === "quarter") {
+      var q = Math.floor(m / 3); a = new Date(y, q * 3, 1); b = new Date(y, q * 3 + 3, 0); label = (q + 1) + " квартал " + y;
+    } else if (type === "year") {
+      a = new Date(y, 0, 1); b = new Date(y, 11, 31); label = y + " год";
+    } else {
+      a = new Date(y, m, 1); b = new Date(y, m + 1, 0); label = mlabel(iso(a).slice(0, 7));
+    }
+    return { type: type, from: iso(a), to: iso(b), label: label };
+  }
+  function pShift(type, anchor, n) {
+    var d = pd(anchor), y = d.getFullYear(), m = d.getMonth();
+    if (type === "week") return iso(new Date(y, m, d.getDate() + 7 * n));
+    if (type === "month") return iso(new Date(y, m + n, 1));
+    if (type === "quarter") return iso(new Date(y, m + 3 * n, 1));
+    if (type === "year") return iso(new Date(y + n, 0, 1));
+    return anchor;
+  }
+  function periodView(l, anchor) {
+    var t = periodType(), r = pRange(t, anchor || periodAnchor());
+    var v = {}; for (var k in l) v[k] = l[k];
+    v.expenses = l.expenses.filter(function (x) { return x.date && x.date >= r.from && x.date <= r.to; });
+    v.range = r; return v;
+  }
+  function periodHTML(l) {
+    var t = periodType(), r = pRange(t, periodAnchor()), td = today();
+    var cur = td >= r.from && td <= r.to;
+    var h = "<h2>Период расчёта</h2>" +
+      '<div class="seg pseg" role="group" aria-label="Период расчёта">' + PTYPES.map(function (q) { return '<button type="button" data-ptype="' + q[0] + '" aria-pressed="' + (q[0] === t) + '">' + q[1] + "</button>"; }).join("") + "</div>";
+    if (t !== "all") {
+      h += '<div class="pnav"><button type="button" class="btn ghost small" data-pshift="-1" aria-label="Предыдущий период">‹</button><strong>' + esc(r.label) + '</strong><button type="button" class="btn ghost small" data-pshift="1" aria-label="Следующий период"' + (cur ? " disabled" : "") + ">›</button></div>";
+      h += '<div class="pcur">' + (cur ? '<span class="pill zero">Идёт сейчас</span>' : '<button type="button" class="btn ghost small" data-pnow="1">К текущему периоду</button>') + "</div>";
+    }
+    h += '<p class="note">' + (t === "all" ? "Итоги считаются по всем тратам группы за всё время." : "Когда начнётся новый период, итоги считаются с нуля. Прошлые траты остаются в истории: листайте стрелками. Долг прошлого периода в новый сам не переходит.") + "</p>";
+    return h;
+  }
+  function renderPeriod() {
+    var l = L(), pc = $("periodCard"); if (!l || !pc) return;
+    pc.innerHTML = periodHTML(l); renderResultsHistory();
+  }
+
+  /* доли одной траты: свои проценты (x.split) или проценты группы */
+  function weightsFor(x, people, sum) {
+    if (x.split && typeof x.split === "object") {
+      var ws = people.map(function (p) { return Math.max(0, Number(x.split[p.id]) || 0); });
+      var s2 = ws.reduce(function (a, b) { return a + b; }, 0);
+      if (s2 > 0) return ws.map(function (w) { return w / s2; });
+    }
+    return people.map(function (p) { return sum > 0 ? (Number(p.pct) || 0) / sum : 0; });
+  }
+  function splitLabel(l, x) {
+    if (!x.split || typeof x.split !== "object") return "";
+    var parts = l.people.map(function (p) { return { n: p.name, v: Math.max(0, Number(x.split[p.id]) || 0) }; }).filter(function (q) { return q.v > 0; });
+    if (!parts.length) return "";
+    if (parts.length === 1) return "Целиком на: " + parts[0].n;
+    var tot = parts.reduce(function (a, q) { return a + q.v; }, 0);
+    return "Доли: " + parts.map(function (q) { return q.n + " " + Math.round(q.v / tot * 100) + "%"; }).join(" · ");
+  }
   function calc(l) {
     var sum = l.people.reduce(function (s, p) { return s + (Number(p.pct) || 0); }, 0);
     var total = l.expenses.reduce(function (s, x) { return s + x.amount; }, 0);
-    var rows = l.people.map(function (p) {
+    var shares = l.people.map(function () { return 0; });
+    l.expenses.forEach(function (x) {
+      var w = weightsFor(x, l.people, sum);
+      for (var k = 0; k < shares.length; k++) shares[k] += x.amount * w[k];
+    });
+    var rows = l.people.map(function (p, idx) {
       var paid = l.expenses.filter(function (x) { return x.payer === p.id; }).reduce(function (s, x) { return s + x.amount; }, 0);
-      var share = sum > 0 ? total * (Number(p.pct) || 0) / sum : 0;
+      var share = shares[idx];
       return { p: p, paid: paid, share: share, bal: paid - share };
     });
     var cred = rows.filter(function (r) { return r.bal > 0.005; }).map(function (r) { return { n: r.p.name, v: r.bal }; }).sort(function (a, b) { return b.v - a.v; });
@@ -309,7 +659,8 @@ svg .val { fill: var(--ink); font-weight: 700; }
 
   /* ===================== ДАННЫЕ ===================== */
   async function loadGroups(preferId) {
-    var r = await sb.from("groups").select("id,name,invite_code,categories,created_by,created_at").order("created_at", { ascending: true });
+    var r = await sb.from("groups").select("id,name,invite_code,categories,created_by,created_at,period").order("created_at", { ascending: true });
+    if (r.error && /period/i.test(r.error.message || "")) r = await sb.from("groups").select("id,name,invite_code,categories,created_by,created_at").order("created_at", { ascending: true });
     if (r.error) { fail(r.error, "Не удалось загрузить группы"); return; }
     S.groups = r.data || [];
     var pick = S.groups.filter(function (g) { return g.id === (preferId || S.gid); })[0] || S.groups[0];
@@ -322,12 +673,14 @@ svg .val { fill: var(--ink); font-weight: 700; }
     var gid = S.gid; if (!gid) return;
     var res = await Promise.all([
       sb.from("members").select("id,name,pct,created_at").eq("group_id", gid).order("created_at", { ascending: true }),
-      sb.from("expenses").select("id,payer_id,description,amount,category,spent_on,receipt_path,created_at").eq("group_id", gid).order("spent_on", { ascending: false }).order("created_at", { ascending: false })
+      sb.from("expenses").select("id,payer_id,description,amount,category,spent_on,receipt_path,split,created_at").eq("group_id", gid).order("spent_on", { ascending: false }).order("created_at", { ascending: false }),
+      sb.from("groups").select("period").eq("id", gid).single()
     ]);
     if (gid !== S.gid) return;
     if (res[0].error || res[1].error) { fail(res[0].error || res[1].error, "Не удалось загрузить траты"); return; }
     S.members = (res[0].data || []).map(function (m) { return { id: m.id, name: m.name, pct: Number(m.pct) }; });
     S.expenses = res[1].data || [];
+    if (res[2] && !res[2].error && res[2].data && res[2].data.period) S.groups.forEach(function (g) { if (g.id === gid) g.period = res[2].data.period; });
     await loadUrls();
     renderAll();
   }
@@ -365,7 +718,9 @@ svg .val { fill: var(--ink); font-weight: 700; }
     if (!S.user || !S.gid) return;
     var ae = document.activeElement;
     var typing = ae && /INPUT|SELECT|TEXTAREA/.test(ae.tagName) && $("viewMain").contains(ae);
-    if (typing || Object.keys(dirty).length) return;
+    var fd0 = $("fDesc"), fa0 = $("fAmt"), fs0 = $("fSplit");
+    var formBusy = (fd0 && fd0.value) || (fa0 && fa0.value) || (fs0 && fs0.value !== "def");
+    if (typing || formBusy || Object.keys(dirty).length) return;
     await loadGroupData();
   }
   document.addEventListener("visibilitychange", function () { if (!document.hidden && S.user) scheduleRefresh(); });
@@ -396,9 +751,32 @@ svg .val { fill: var(--ink); font-weight: 700; }
         (l.people.length > 2 ? '<button class="icon-btn" data-delp="' + p.id + '" aria-label="Удалить участника ' + esc(p.name) + '">✕</button>' : "<span></span>") + "</div>";
     });
     h += '<div id="pctWarn"></div><div class="foot"><button class="btn ghost small" id="addPerson">+ Участник</button><button class="btn ghost small" id="evenOut">Поровну</button></div>';
-    h += '<p class="note">Каждая трата делится между всеми по этим процентам, независимо от того, кто заплатил.</p>';
+    h += '<p class="note">Каждая трата делится между всеми по этим процентам, независимо от того, кто заплатил. Для отдельной траты можно выбрать другую долю в форме «Новая трата».</p>';
     h += '<div class="code"><span>Код приглашения:</span><b>' + esc(l.code) + '</b><button class="btn ghost small" id="copyCode">Копировать</button></div>';
     return h;
+  }
+  function updateSplitBox() {
+    var l = L(), box = $("splitBox"), sel = $("fSplit"); if (!l || !box || !sel) return;
+    var mode = sel.value;
+    if (mode === "def") { box.hidden = true; box.innerHTML = ""; return; }
+    box.hidden = false;
+    if (mode === "one") {
+      var payer = $("fPayer") ? $("fPayer").value : "";
+      var other = l.people.filter(function (p) { return p.id !== payer; })[0] || l.people[0];
+      box.innerHTML = '<label for="fOne">На кого ляжет вся сумма</label><select id="fOne">' + l.people.map(function (p) { return '<option value="' + p.id + '"' + (other && p.id === other.id ? " selected" : "") + ">" + esc(p.name) + "</option>"; }).join("") + '</select>' +
+        '<p class="note">Заплатил один, а эта трата целиком на выбранном человеке. Если выбрать того, кто заплатил, трата не повлияет на расчёт между вами.</p>';
+    } else {
+      box.innerHTML = '<label>Проценты для этой траты</label>' + l.people.map(function (p) {
+        return '<div style="display:grid;grid-template-columns:minmax(0,1fr) 96px 24px;gap:8px;align-items:center;margin-bottom:8px"><span>' + esc(p.name) + '</span><input type="number" min="0" max="100" step="1" inputmode="numeric" data-sp="' + p.id + '" value="' + Math.round(Number(p.pct) || 0) + '" aria-label="Процент: ' + esc(p.name) + '"><span style="color:var(--muted)">%</span></div>';
+      }).join("") + '<p class="note" id="spSum"></p>';
+      updateSplitSum();
+    }
+  }
+  function updateSplitSum() {
+    var n = $("spSum"); if (!n) return;
+    var tot = 0; document.querySelectorAll("[data-sp]").forEach(function (i) { tot += Math.max(0, parseFloat(i.value) || 0); });
+    tot = Math.round(tot * 100) / 100;
+    n.textContent = tot === 100 ? "Сумма: 100%" : "Сумма: " + tot + "%. Нужно 100%, иначе доли пересчитаются пропорционально.";
   }
   function formHTML(l) {
     var last = lsGet("ot-payer-" + l.id);
@@ -411,6 +789,8 @@ svg .val { fill: var(--ink); font-weight: 700; }
       '<div><label for="fCat">Категория</label><select id="fCat">' + co + "</select></div>" +
       '<div><label for="fPayer">Кто заплатил</label><select id="fPayer">' + po + "</select></div>" +
       '<div><label for="fDate">Дата</label><input type="date" id="fDate" value="' + today() + '"></div>' +
+      '<div class="full"><label for="fSplit">Как делить эту трату</label><select id="fSplit"><option value="def">По долям группы (как обычно)</option><option value="one">Целиком на одного человека</option><option value="custom">Свои проценты только для этой траты</option></select></div>' +
+      '<div class="full" id="splitBox" hidden></div>' +
       '<div class="full"><label for="fFile">Чек (фото, необязательно)</label><input type="file" id="fFile" accept="image/*"></div>' +
       '<div class="full"><button class="btn" type="submit" id="fSubmit" style="width:100%">Записать</button></div></form>';
   }
@@ -419,30 +799,37 @@ svg .val { fill: var(--ink); font-weight: 700; }
       return '<span class="chip"><i style="background:' + PALETTE[i % PALETTE.length] + '"></i>' + esc(c) + '<button data-delcat="' + i + '" aria-label="Удалить категорию ' + esc(c) + '">✕</button></span>';
     }).join("") + '</div><form class="inline" id="catForm"><input type="text" id="newCat" placeholder="Новая категория" aria-label="Название новой категории"><button class="btn ghost small" type="submit">Добавить</button></form>';
   }
-  function resultsHTML(l) {
-    var c = calc(l);
-    var h = '<h2>Итоги</h2><div class="total"><small>Всего потрачено</small>' + money(c.total) + "</div>";
+  function resultsHTML(l0) {
+    var l = periodView(l0), c = calc(l);
+    var h = '<h2>Итоги</h2><div class="total"><small>Всего потрачено' + (l.range.type === "all" ? " за всё время" : " · " + esc(l.range.label)) + "</small>" + money(c.total) + "</div>";
     h += '<div class="scroll"><table class="rows"><thead><tr><th>Участник</th><th>Заплатил</th><th>Его доля</th><th>Баланс</th></tr></thead><tbody>';
     c.rows.forEach(function (r) {
       var cls = r.bal > 0.005 ? "plus" : r.bal < -0.005 ? "minus" : "zero", sign = r.bal > 0.005 ? "+" : "";
       h += "<tr><td>" + esc(r.p.name) + ' <span style="color:var(--muted)">' + r.p.pct + "%</span></td><td>" + money(r.paid) + "</td><td>" + money(r.share) + '</td><td><span class="pill ' + cls + '">' + sign + money(r.bal) + "</span></td></tr>";
     });
     h += '</tbody></table></div><div class="settle">';
-    if (!l.expenses.length) h += '<div class="even">Пока нет трат</div>';
+    if (!l.expenses.length) h += '<div class="even">В этом периоде трат нет</div>';
     else if (!c.moves.length) h += '<div class="even">Все в расчёте</div>';
     else c.moves.forEach(function (m) { h += "<div>" + esc(m.from) + " → " + esc(m.to) + ": " + money(m.v) + "</div>"; });
-    h += '</div><div class="foot"><button class="btn ghost small" id="copyBtn">Скопировать итоги</button></div>';
+    h += "</div>";
+    var tn = periodAnchor(), td0 = today();
+    if (l.range.type !== "all" && td0 >= l.range.from && td0 <= l.range.to) {
+      var pv = periodView(l0, pShift(l.range.type, tn, -1)), pc = calc(pv);
+      if (pv.expenses.length && pc.moves.length) h += '<p class="note">В прошлом периоде (' + esc(pv.range.label) + ') остался расчёт: ' + pc.moves.map(function (m) { return esc(m.from) + " → " + esc(m.to) + " " + money(m.v); }).join(", ") + ". Если вы уже рассчитались, ничего делать не нужно.</p>";
+    }
+    h += '<div class="foot"><button class="btn ghost small" id="copyBtn">Скопировать итоги</button></div>';
     return h;
   }
-  function historyHTML(l) {
-    var h = "<h2>Записанные траты</h2>";
-    if (!l.expenses.length) h += '<div class="empty">Добавьте первую трату</div>';
+  function historyHTML(l0) {
+    var l = periodView(l0);
+    var h = "<h2>Записанные траты" + (l.range.type === "all" ? "" : " · " + esc(l.range.label)) + "</h2>";
+    if (!l.expenses.length) h += '<div class="empty">' + (l0.expenses.length ? "В этом периоде трат нет. Выберите другой период выше." : "Добавьте первую трату") + "</div>";
     else {
       l.expenses.forEach(function (x) {
         var p = l.people.filter(function (q) { return q.id === x.payer; })[0];
         var d = x.date ? String(x.date).split("-").reverse().join(".") : "";
         var rc = x.path ? (x.receipt ? ' <button class="thumb" data-rc="' + x.id + '" aria-label="Открыть чек"><img src="' + esc(x.receipt) + '" alt=""></button>' : ' <span class="thumb" title="Чек загружается">🧾</span>') : "";
-        h += '<div class="exp"><div><div class="t">' + esc(x.desc) + '</div><div class="m"><span class="tag"><i style="background:' + catColor(l, x.cat) + '"></i>' + esc(x.cat || "Другое") + "</span>" + esc(p ? p.name : "—") + " · " + d + rc + '</div></div><div class="a">' + money(x.amount) +
+        h += '<div class="exp"><div><div class="t">' + esc(x.desc) + '</div><div class="m"><span class="tag"><i style="background:' + catColor(l, x.cat) + '"></i>' + esc(x.cat || "Другое") + "</span>" + (splitLabel(l, x) ? '<span class="tag split">' + esc(splitLabel(l, x)) + "</span>" : "") + esc(p ? p.name : "—") + " · " + d + rc + '</div></div><div class="a">' + money(x.amount) +
           '</div><button class="icon-btn" data-delx="' + x.id + '" aria-label="Удалить трату ' + esc(x.desc) + '">✕</button></div>';
       });
     }
@@ -454,7 +841,7 @@ svg .val { fill: var(--ink); font-weight: 700; }
     var l = L(); if (!l) { $("viewMain").innerHTML = ""; return; }
     $("viewMain").innerHTML =
       '<div class="col"><section class="card" id="shares">' + sharesHTML(l) + '</section><section class="card" id="addform">' + formHTML(l) + '</section><section class="card" id="cats">' + catsHTML(l) + "</section></div>" +
-      '<div class="col"><section class="card" id="results">' + resultsHTML(l) + '</section><section class="card" id="history">' + historyHTML(l) + "</section></div>";
+      '<div class="col"><section class="card" id="periodCard">' + periodHTML(l) + '</section><section class="card" id="results">' + resultsHTML(l) + '</section><section class="card" id="history">' + historyHTML(l) + "</section></div>";
     paintBar();
   }
   function renderResultsHistory() {
@@ -616,10 +1003,25 @@ svg .val { fill: var(--ink); font-weight: 700; }
     var lb = $("lightbox");
     if (lb.classList.contains("open")) { lb.classList.remove("open"); return; }
     var t = e.target.closest("button"); if (!t) return;
+    if (t.id === "themeBtn" || t.id === "themeBtn2") { toggleTheme(); return; }
     if (t.dataset.auth) { S.authMode = t.dataset.auth; authMsg(""); showAuth(); return; }
     if (!S.user) return;
     var l = L();
     if (t.id === "signOut") { await sb.auth.signOut(); return; }
+    if (t.dataset.ptype) {
+      var np = t.dataset.ptype;
+      S.groups.forEach(function (g) { if (g.id === l.id) g.period = np; });
+      lsSet("ot-period-" + l.id, np); S.panchor = today(); S.pgid = S.gid;
+      renderPeriod(); lastLocal = Date.now();
+      var ur = await sb.from("groups").update({ period: np }).eq("id", l.id);
+      if (ur.error) {
+        if (/period/i.test(ur.error.message || "")) toast("Период сохранён только на этом устройстве. Чтобы он был общим для всех участников, один раз запустите sql-4-period.sql в Supabase.");
+        else fail(ur.error, "Не удалось сохранить период");
+      }
+      return;
+    }
+    if (t.dataset.pshift !== undefined) { S.panchor = pShift(periodType(), periodAnchor(), parseInt(t.dataset.pshift, 10)); renderPeriod(); return; }
+    if (t.dataset.pnow) { S.panchor = today(); S.pgid = S.gid; renderPeriod(); return; }
     if (t.dataset.tools) { S.showTools = !S.showTools; renderTop(); return; }
     if (t.dataset.tab) { S.gid = t.dataset.tab; S.showTools = false; lsSet("ot-gid", S.gid); S.members = []; S.expenses = []; renderAll(); await loadGroupData(); return; }
     if (t.dataset.view) { S.view = t.dataset.view; renderAll(); return; }
@@ -674,8 +1076,8 @@ svg .val { fill: var(--ink); font-weight: 700; }
       S.gid = null; await loadGroups(); return;
     }
     if (t.id === "copyBtn") {
-      var c = calc(l);
-      var txt = l.name + "\nВсего: " + money(c.total) + "\n" + c.rows.map(function (r) { return r.p.name + " (" + r.p.pct + "%): заплатил " + money(r.paid) + ", доля " + money(r.share); }).join("\n") + "\n" + (c.moves.length ? c.moves.map(function (m) { return m.from + " → " + m.to + ": " + money(m.v); }).join("\n") : "Все в расчёте");
+      var lp = periodView(l), c = calc(lp);
+      var txt = l.name + " · " + lp.range.label + "\nВсего: " + money(c.total) + "\n" + c.rows.map(function (r) { return r.p.name + " (" + r.p.pct + "%): заплатил " + money(r.paid) + ", доля " + money(r.share); }).join("\n") + "\n" + (c.moves.length ? c.moves.map(function (m) { return m.from + " → " + m.to + ": " + money(m.v); }).join("\n") : "Все в расчёте");
       try { navigator.clipboard.writeText(txt).then(function () { t.textContent = "Скопировано"; }, function () { t.textContent = "Не удалось скопировать"; }); } catch (er) { t.textContent = "Не удалось скопировать"; }
     }
   });
@@ -718,6 +1120,15 @@ svg .val { fill: var(--ink); font-weight: 700; }
       var desc = $("fDesc").value.trim(), amt = parseFloat(String($("fAmt").value).replace(",", "."));
       if (!desc || !(amt > 0)) return;
       var payer = $("fPayer").value, sub = $("fSubmit");
+      var split = null, smode = $("fSplit") ? $("fSplit").value : "def";
+      if (smode === "one") { split = {}; split[$("fOne").value] = 100; }
+      else if (smode === "custom") {
+        var sp = {}, st = 0;
+        document.querySelectorAll("[data-sp]").forEach(function (i) { var v = Math.max(0, parseFloat(i.value) || 0); sp[i.dataset.sp] = v; st += v; });
+        if (!(st > 0)) { toast("Укажите проценты для этой траты: хотя бы у одного человека больше нуля."); return; }
+        Object.keys(sp).forEach(function (k) { sp[k] = Math.round(sp[k] / st * 10000) / 100; });
+        split = sp;
+      }
       sub.disabled = true; sub.textContent = "Записываю…";
       lastLocal = Date.now();
       try {
@@ -731,9 +1142,16 @@ svg .val { fill: var(--ink); font-weight: 700; }
             if (up.error) { toast("Чек не загрузился (" + up.error.message + "). Трата записана без чека."); path = null; }
           }
         }
-        var ins = await sb.from("expenses").insert({ group_id: l.id, payer_id: payer, description: desc, amount: r2(amt), category: $("fCat").value, spent_on: $("fDate").value || today(), receipt_path: path });
-        if (ins.error) throw ins.error;
+        var row = { group_id: l.id, payer_id: payer, description: desc, amount: r2(amt), category: $("fCat").value, spent_on: $("fDate").value || today(), receipt_path: path };
+        if (split) row.split = split;
+        var ins = await sb.from("expenses").insert(row);
+        if (ins.error) {
+          if (split && /split/i.test(ins.error.message || "")) { toast("Особые доли пока не включены в базе: нужно один раз запустить файл sql-3-delenie.sql в Supabase."); var s3 = $("fSubmit"); if (s3) { s3.disabled = false; s3.textContent = "Записать"; } return; }
+          throw ins.error;
+        }
         lsSet("ot-payer-" + l.id, payer);
+        var rg = pRange(periodType(), periodAnchor()), sd = $("fDate").value || today();
+        if (sd < rg.from || sd > rg.to) S.panchor = sd;
         lastLocal = Date.now();
         await loadGroupData();
         toast("Записано: " + desc + ", " + money(r2(amt)));
@@ -748,6 +1166,7 @@ svg .val { fill: var(--ink); font-weight: 700; }
 
   document.addEventListener("input", function (e) {
     var t = e.target, l = L(); if (!l || !S.user) return;
+    if (t.dataset.sp !== undefined) { updateSplitSum(); return; }
     if (t.id === "slider") {
       var v = parseInt(t.value, 10);
       S.members[0].pct = v; S.members[1].pct = 100 - v; dirty[S.members[0].id] = true; dirty[S.members[1].id] = true;
@@ -768,6 +1187,8 @@ svg .val { fill: var(--ink); font-weight: 700; }
   });
   document.addEventListener("change", function (e) {
     var t = e.target, l = L(); if (!l || !S.user) return;
+    if (t.id === "fSplit") { updateSplitBox(); return; }
+    if (t.id === "fPayer" && $("fSplit") && $("fSplit").value === "one") { updateSplitBox(); return; }
     if (t.dataset.name) {
       var p = S.members.filter(function (q) { return q.id === t.dataset.name; })[0]; if (!p) return;
       p.name = t.value.trim() || p.name; dirty[p.id] = true;
