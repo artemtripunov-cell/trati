@@ -157,7 +157,7 @@ svg .val { fill: var(--ink); font-weight: 700; }
     <h1>Общие траты</h1>
     <p id="authLead">Войдите, чтобы вести общие траты.</p>
     <form class="card stack" id="authForm">
-      <div><label for="aEmail">Почта</label><input type="email" id="aEmail" autocomplete="email" required></div>
+      <div><label for="aEmail">Почта</label><input type="email" id="aEmail" autocomplete="username" required></div>
       <div><label for="aPass">Пароль (минимум 6 символов)</label><input type="password" id="aPass" autocomplete="current-password" minlength="6" required></div>
       <button class="btn" type="submit" id="aSubmit">Войти</button>
       <div id="authMsg" class="msg" hidden></div>
@@ -227,7 +227,12 @@ svg .val { fill: var(--ink); font-weight: 700; }
     $("bootMsg").textContent = "Не удалось загрузить библиотеку для связи с базой. Проверьте интернет и обновите страницу.";
     return;
   }
-  var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  /* Вход запоминается на этом устройстве: сессия хранится в браузере и сама продлевается */
+  var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }
+  });
+  /* просим браузер не стирать сохранённые данные входа (особенно Safari на iPhone) */
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
 
   /* ===== состояние ===== */
   var S = { user: null, groups: [], gid: null, members: [], expenses: [], urls: {}, urlsAt: 0, view: "main", month: today().slice(0, 7), showTools: false, authMode: "in" };
